@@ -1,0 +1,11 @@
+{
+  "name": "neon-district",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "three": "0.180.0",
+    "@fontsource/orbitron": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@fontsource/rajdhani": "^5.2.0"
+  }
+}
