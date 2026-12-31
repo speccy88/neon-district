@@ -1,3 +1,4 @@
+import {versions} from './versions.js';
 import {t,whenLanguageChanges} from './locale.js';
 import * as T from 'three';
 import {createCity,stops} from './city.js';
@@ -70,6 +71,8 @@ function showDialog(id){
  if(id==='map')hud(state,state.time,true);
  $(id).showModal();
 }
+const editions=versions(2,dialog=>showDialog(dialog.id));
+whenLanguageChanges(editions.translate);
 for(const d of document.querySelectorAll('dialog')){
  d.querySelectorAll('.close').forEach(button=>button.onclick=()=>d.close());
  d.addEventListener('click',e=>{
@@ -298,7 +301,7 @@ async function load(){
  if(renderer)fx=createRenderer(renderer,scene,camera);
  else {const {software}=await import('./software.js');fx=software(world,scene,camera)}
  spawn(0);inputs();resize();draw();
- last=performance.now();ready=true;
+ last=performance.now();ready=true;editions.ready();
  $('boot').style.opacity=0;$('boot').style.pointerEvents='none';
  setTimeout(()=>$('boot').hidden=true,360);
  requestAnimationFrame(frame)
